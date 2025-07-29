@@ -1,55 +1,55 @@
-import {BrowserRouter,NavLink,Routes,Route,Navigate} from "react-router-dom";
-import { routes } from "./routes";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  NavLink,
+} from "react-router-dom";
+
 import logo from "../logo.svg";
-import { Suspense } from "react";
-
-
+import { ShoppingPage } from "../02-components-patterns/pages/ShoppingPage";
 
 export const Navigation = () => {
-
-
-
   return (
-    <Suspense fallback={null}>
-      <BrowserRouter>
-        <div className="main-layout">
-          <nav>
-            <img src={logo} alt="React Logo" />
-            <ul>
-              {
-                routes.map(({to, name}) => (
-                  <li key={to}>
-                  <NavLink
-                    to={to}
-                    className={({ isActive }) =>
-                      isActive ? "nav-active" : ""
-                    }
-                  >
-                    {name}
-                  </NavLink>
-                </li>
-                ))
-              }
+    <Router>
+      <div className="main-layout">
+        <nav>
+          <img src={logo} alt="React Logo" />
+          <ul>
+            <li>
+              <NavLink
+                to="/"
+                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              >
+                Shopping
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/about"
+                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              >
+                About
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/users"
+                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              >
+                Users
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
 
-            </ul>
-          </nav>
-
-          <Routes>
-            {
-              routes.map(({path, Component}) => (
-                <Route
-                  key={path}
-                  path={path}
-                  element={<Component />}
-                />
-              ))
-            }
-
-
-            <Route path="/*" element={<Navigate to={routes[0].to} replace />} />
-          </Routes>
-        </div>
-        </BrowserRouter>
-      </Suspense>
+        {/* A <Switch> looks through its children <Route>s and
+            renders the first one that matches the current URL. */}
+        <Routes>
+          <Route path="/about" element={<h1>About</h1>} />
+          <Route path="/users" element={<h1>Users</h1>} />
+          <Route path="/" element={<ShoppingPage/>} />
+        </Routes>
+      </div>
+    </Router>
   );
 };
