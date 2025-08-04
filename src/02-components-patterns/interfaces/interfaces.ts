@@ -1,14 +1,13 @@
-import type { JSX, ReactElement } from 'react';
-
-export interface ProductCardProps{
-  product: Product;
-  children?: ReactElement | ReactElement[]
-}
+import type { JSX } from 'react';
+import type { Props as ProductButtonProps } from '../components/ProductButtons';
+import type { Props as ProductCardProps } from '../components/ProductCard';
+import type { Props as ProductImageProps } from '../components/ProductImage';
+import type { Props as ProductTitleProps } from '../components/ProductTitle';
 
 export interface Product {
-    id: string;
-    title: string;
-    img?: string;
+    id:     string;
+    img?:   string;
+    title:  string;
 }
 
 export interface ProductContextProps {
@@ -19,11 +18,16 @@ export interface ProductContextProps {
 
 export interface ProductCardHOCProps {
   ({ children, product }: ProductCardProps): JSX.Element,
-  Title: ({ title }: {
-    title?: string;
-  }) => JSX.Element,
-  Image: ({ img }: {
-    img?: string;
-  }) => JSX.Element,
-  Buttons: () => JSX.Element
+  Buttons: (Props: ProductButtonProps) => JSX.Element
+  Image: (Props: ProductImageProps) => JSX.Element,
+  Title: (Props: ProductTitleProps) => JSX.Element,
+}
+
+export interface onChangeArgs {
+  product: Product;
+  count: number; 
+}
+
+export interface ProductInCart extends Product {
+  count: number
 }

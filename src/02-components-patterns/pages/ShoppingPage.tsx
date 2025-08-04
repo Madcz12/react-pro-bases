@@ -1,16 +1,17 @@
-import { ProductButtons, ProductCard, ProductImage, ProductTitle } from '../components';
-
-const product = {
-    id: '1', 
-    title: 'Coffee Mug - Card',
-    img: './coffee-mug.png'
-}
-
+import { ProductCard, ProductImage, ProductTitle, ProductButtons } from "../components";
+import { products } from "../data/products";
+import { useShoppingCart } from "../hooks/useShoppingCart";
+import '../styles/custom-styles.css'; 
 
 export const ShoppingPage = () => {
+
+  const { shoppingCart, onProductCountChange } = useShoppingCart();
+
+  // es un arreglo de llaves de tipo ProductInCart que tiene como argumento el number
+
   return (
     <div>
-      <h1>Shopping Page</h1>
+      <h1>Shopping Store</h1>
       <hr />
 
       <div
@@ -20,20 +21,63 @@ export const ShoppingPage = () => {
           flexWrap: "wrap",
         }}
       >
-{/*         <ProductCard product={product}>
-          <ProductCard.Image/>
-            <ProductCard.Title title={'Hola Mundo'} />
-          <ProductCard.Buttons /> 
-
-        </ProductCard> */}
-
-
-        <ProductCard product={product}>
-          <ProductImage />
-          <ProductTitle title='HolaMundo' />
-          <ProductButtons />
-        </ProductCard>
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            className="bg-dark text-white"
+            onChange={onProductCountChange}
+            value={shoppingCart[product.id]?.count || 0}
+          >
+            <ProductImage
+              className="custom-image"
+              style={{ boxShadow: "10px 10px rgba(0,0,0,0.2)" }}
+            />
+            <ProductTitle
+              className=" text-bold"
+              style={{ fontWeight: "bold" }}
+            />
+            <ProductButtons
+              className="custom-buttons"
+              style={{
+                display: "flex",
+                justifyContent: "end",
+              }}
+            />
+          </ProductCard>
+        ))}
       </div>
+
+      <div className="shopping-cart">
+        {Object.entries(shoppingCart).map(([key, product]) => (
+          <ProductCard
+            key={key}
+            product={product}
+            className="bg-dark text-white"
+            style={{ width: "100px" }}
+            value={product.count}
+            onChange={onProductCountChange}
+          >
+            <ProductImage
+              className="custom-image"
+              style={{ boxShadow: "10px 10px rgba(0,0,0,0.2)" }}
+            />
+            <ProductTitle
+              className=" text-bold"
+              style={{ fontWeight: "bold" }}
+            />
+            <ProductButtons
+              className="custom-buttons"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+              }}
+            />
+          </ProductCard>
+        ))}
+      </div>
+
+
     </div>
   );
-}
+};
